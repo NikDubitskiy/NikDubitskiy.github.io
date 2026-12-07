@@ -13,6 +13,8 @@ BASE='https://nikdubitskiy.github.io'
 THESIS='https://doi.org/10.6084/m9.figshare.34003488'
 PDF='https://ndownloader.figshare.com/files/69376527'
 PROFILES={'ORCID':'https://orcid.org/0009-0003-1723-8103','Google Scholar':'https://scholar.google.com/citations?user=HyAEbn0AAAAJ','ResearchGate':'https://www.researchgate.net/profile/Nikita-Dubitskiy','CoLab':'https://colab.ws/researchers/R-3F94E-0DAFF-KP01K','HSE University':'https://www.hse.ru/staff/dubitskiy','LinkedIn':'https://www.linkedin.com/in/nikita-dubitskiy-855715300/'}
+from academic_profile import PROFILES as ACADEMIC_PROFILES
+PROFILES.update(ACADEMIC_PROFILES)
 CONFIG=json.loads((ROOT/'site-config.json').read_text())
 PORTRAIT=BASE+'/assets/nikita-dubitskiy.jpg'
 
@@ -60,7 +62,7 @@ TEXT={
  'cvintro':'Education, research experience and experimental skills.','experience':'Research experience','engineer':'Research engineer','institute':'Kotelnikov Institute of Radioengineering and Electronics, RAS','lab':'Laboratory No. 233 · Moscow, Russia','present':'present',
  'work':'Epitaxial oxide thin-film growth, structural and spectroscopic characterization, and electrical transport measurements.',
  'education':'Education','master':'Master’s degree in Physics','bachelor':'Bachelor’s degree','hse':'HSE University · Faculty of Physics','mirea':'MIREA — Russian Technological University',
- 'awards':'Selected academic distinctions','awardlist':['Prize winner, VI Student Conference “From Galactic Nuclei to Atomic Scales”, HSE University (2024).','Second-degree prize diploma, 66th All-Russian Scientific Conference, MIPT (2024).'],
+ 'awards':'Selected academic distinctions',
  'print':'Print / save as PDF','languages':'Languages','languageval':'Russian · English','contactintro':'For research correspondence and scientific collaboration.','email':'Email','profiles':'Academic profiles','location':'Moscow, Russia',
  'footer':'Physicist · Oxide thin films & electronic transport','skip':'Skip to content',
  'focus':['SrIrO₃ & Sr₂IrO₄','Epitaxial strain','Oxide spintronics'],
@@ -91,7 +93,7 @@ TEXT={
  'cvintro':'Образование, исследовательский опыт и экспериментальные навыки.','experience':'Исследовательский опыт','engineer':'Инженер','institute':'Институт радиотехники и электроники им. В. А. Котельникова РАН','lab':'Лаборатория № 233 · Москва','present':'настоящее время',
  'work':'Рост эпитаксиальных оксидных плёнок, структурные и спектроскопические исследования, измерения электронного транспорта.',
  'education':'Образование','master':'Магистратура по физике','bachelor':'Бакалавриат','hse':'НИУ ВШЭ · Факультет физики','mirea':'РТУ МИРЭА',
- 'awards':'Научные конференции и награды','awardlist':['Призёр VI Студенческой конференции «От ядер галактик до атомных масштабов», НИУ ВШЭ (2024).','Диплом призёра II степени 66-й Всероссийской научной конференции МФТИ (2024).'],
+ 'awards':'Научные конференции и награды',
  'print':'Печать / сохранить в PDF','languages':'Языки','languageval':'Русский · Английский','contactintro':'Для обсуждения исследований и научного сотрудничества.','email':'Электронная почта','profiles':'Научные профили','location':'Москва, Россия',
  'footer':'Физик · Оксидные плёнки и электронный транспорт','skip':'Перейти к содержимому',
  'focus':['SrIrO₃ и Sr₂IrO₄','Эпитаксиальные деформации','Оксидная спинтроника'],

@@ -18,8 +18,8 @@ def export():
     page.evaluate('document.fonts.ready')
     name='Никита Дубицкий' if lang=='ru' else 'Nikita Dubitskiy'
     page.evaluate("name=>{document.querySelector('h1').textContent=name;document.querySelector('.page-heading .eyebrow').textContent='Curriculum vitae';const p=document.createElement('p');p.className='pdf-contact';p.textContent='nikita.dubitskiy@gmail.com · nikdubitskiy.github.io · ORCID: 0009-0003-1723-8103';document.querySelector('.page-heading').appendChild(p);}",name)
-    page.add_style_tag(content='.pdf-contact{font-size:10px;margin-top:14px;color:#333}.page-heading .eyebrow{font-size:10px}.article-section{margin-top:18px}.article-section>h2{margin-bottom:12px}.research-row{padding:0}')
-    page.pdf(path=str(ROOT/'assets'/f'nikita-dubitskiy-cv-{lang}.pdf'),format='A4',print_background=True,margin={'top':'13mm','bottom':'13mm','left':'14mm','right':'14mm'})
+    page.add_style_tag(content='.pdf-contact{font-size:10px;margin-top:14px;color:#333}.page-heading .eyebrow{font-size:10px}.article-section{margin-top:18px}.article-section>h2{margin-bottom:12px}.research-row{padding:0} #path,#conferences{display:none} #cv-profiles a{white-space:nowrap}')
+    page.pdf(path=str(ROOT/'assets'/f'nikita-dubitskiy-cv-{lang}.pdf'),format='A4',scale=0.88,print_background=True,margin={'top':'13mm','bottom':'13mm','left':'14mm','right':'14mm'})
     print('Exported CV:',lang)
    browser.close()
  finally:server.shutdown()
