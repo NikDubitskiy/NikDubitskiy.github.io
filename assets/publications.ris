@@ -16,7 +16,7 @@ UR  - https://doi.org/10.1016/j.jpcs.2026.114155
 VL  - 220
 SP  - 114155
 N1  - Published online in 2026; journal issue January 2027.
-ER  - 
+ER  -
 
 
 TY  - JOUR
@@ -36,7 +36,7 @@ VL  - 18
 IS  - 4
 SP  - 443
 EP  - 452
-ER  - 
+ER  -
 
 
 TY  - JOUR
@@ -49,12 +49,12 @@ AU  - Petrzhik, A.
 JO  - Mesoscience & Nanotechnology
 PY  - 2026
 DO  - 10.64214/jmsn.01.03005
-UR  - https://jmsn.press/publications/01-03005
+UR  - https://jmsn.press/publications/10.64214/jmsn.01.03005
 VL  - 1
 IS  - 3
 SP  - 01-03005
-N1  - Conference extended abstract.
-ER  - 
+N1  - Communication.
+ER  -
 
 
 TY  - JOUR
@@ -71,7 +71,7 @@ IS  - 4
 SP  - 439
 EP  - 448
 N1  - Author list abbreviated in source bibliography.
-ER  - 
+ER  -
 
 
 TY  - JOUR
@@ -91,7 +91,7 @@ VL  - 67
 IS  - 6
 SP  - 1073
 EP  - 1081
-ER  - 
+ER  -
 
 
 TY  - JOUR
@@ -108,7 +108,7 @@ IS  - 13
 SP  - 1652
 EP  - 1658
 N1  - Author list abbreviated in source bibliography.
-ER  - 
+ER  -
 
 
 TY  - JOUR
@@ -131,7 +131,7 @@ VL  - 67
 IS  - 7
 SP  - 1311
 EP  - 1315
-ER  - 
+ER  -
 
 
 TY  - JOUR
@@ -148,7 +148,7 @@ IS  - 4
 SP  - 509
 EP  - 518
 N1  - Author list abbreviated in source bibliography.
-ER  - 
+ER  -
 
 
 TY  - JOUR
@@ -166,7 +166,7 @@ VL  - 66
 IS  - 7
 SP  - 1063
 EP  - 1067
-ER  - 
+ER  -
 
 
 TY  - JOUR
@@ -185,7 +185,7 @@ VL  - 88
 IS  - 4
 SP  - 582
 EP  - 585
-ER  - 
+ER  -
 
 
 TY  - JOUR
@@ -205,5 +205,25 @@ VL  - 52
 IS  - Suppl. 1
 SP  - S53
 EP  - S58
-ER  - 
+ER  -
+
+
+TY  - JOUR
+TI  - Superconducting Heterostructures with an Interlayer of the Strong-Spin–Orbit-Coupled Topological Material Strontium Iridate
+AU  - Kislinskii, Yu. V.
+AU  - Constantinian, K. I.
+AU  - Ovsyannikov, G. A.
+AU  - Dubitskiy, N. V.
+AU  - Moskal, I. E.
+AU  - Petrzhik, A. M.
+AU  - Shadrin, A. V.
+JO  - Радиотехника и электроника
+PY  - 2026
+DO  - 10.7868/S3034590126080055
+UR  - https://journals.rcsi.science/0033-8494/article/view/468054
+VL  - 71
+IS  - 8
+SP  - 903
+EP  - 919
+ER  -
 

@@ -37,9 +37,10 @@ def ris(paper):
   pages=fields['pages'].split('--');rows.append('SP  - '+pages[0])
   if len(pages)>1:rows.append('EP  - '+pages[-1])
  if partial:rows.append('N1  - Author list abbreviated in source bibliography.')
+ if paper.get('type')=='communication':rows.append('N1  - Communication.')
  if paper.get('conference'):rows.append('N1  - Conference extended abstract.')
  if paper['year']==2027:rows.append('N1  - Published online in 2026; journal issue January 2027.')
- return '\n'.join(rows+['ER  - ',''])+'\n'
+ return '\n'.join(rows+['ER  -',''])+'\n'
 
 def build(root,papers,notes):
  target=root/'assets/citations';target.mkdir(exist_ok=True)

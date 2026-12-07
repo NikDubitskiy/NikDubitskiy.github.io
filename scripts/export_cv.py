@@ -1,6 +1,6 @@
 """Build static bilingual CV PDFs. Requires Playwright and a local Chromium."""
 from pathlib import Path
-import functools,http.server,threading
+import functools,http.server,os,threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -10,7 +10,7 @@ def export():
  threading.Thread(target=server.serve_forever,daemon=True).start()
  try:
   with sync_playwright() as p:
-   browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+   browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE','/usr/bin/chromium'),args=['--no-sandbox'])
    page=browser.new_page(color_scheme='light')
    for lang,route in [('en','/cv/'),('ru','/ru/cv/')]:
     page.goto(f'http://127.0.0.1:{server.server_port}'+route,wait_until='networkidle')

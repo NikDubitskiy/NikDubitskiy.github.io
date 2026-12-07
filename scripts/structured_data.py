@@ -13,7 +13,7 @@ def graph(base, lang, page, route, title, description, text, profiles, papers, l
     person = {
         '@type': 'Person', '@id': person_id,
         'name': text[lang]['name'],
-        'alternateName': ['Nikita V. Dubitskiy', 'Nikita Dubitskiy',
+        'alternateName': ['Nikita V. Dubitskiy', 'Nikita Dubitskii',
                           'Nikita Vladimirovich Dubitskiy', 'Никита Дубицкий',
                           'Никита Владимирович Дубицкий'],
         'url': base + '/', 'identifier': 'https://orcid.org/0009-0003-1723-8103',
