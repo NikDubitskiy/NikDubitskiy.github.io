@@ -10,19 +10,20 @@ def graph(base, lang, page, route, title, description, text, profiles, papers, l
     portrait_id = base + '/#portrait'
     institute_id = 'http://www.cplire.ru/#organization'
     lab_id = lab + '#organization'
+    hse_id = 'https://www.hse.ru/#organization'
+    aliases = ['Nikita Dubitskiy', 'Nikita V. Dubitskiy', 'Nikita Dubitskii', 'Nikita Vladimirovich Dubitskiy',
+               'Никита Дубицкий', 'Никита Владимирович Дубицкий']
     person = {
         '@type': 'Person', '@id': person_id,
         'name': text[lang]['name'],
-        'alternateName': ['Nikita V. Dubitskiy', 'Nikita Dubitskii',
-                          'Nikita Vladimirovich Dubitskiy', 'Никита Дубицкий',
-                          'Никита Владимирович Дубицкий'],
-        'url': base + '/', 'identifier': 'https://orcid.org/0009-0003-1723-8103',
+        'alternateName': [name for name in aliases if name != text[lang]['name']],
+        'url': base + '/', 'identifier': {'@type': 'PropertyValue', 'propertyID': 'ORCID', 'value': '0009-0003-1723-8103', 'url': profiles['ORCID']},
         'description': text[lang]['description'],
         'jobTitle': 'Инженер' if lang == 'ru' else 'Research engineer',
         'sameAs': list(profiles.values()), 'image': {'@id': portrait_id},
-        'worksFor': {'@id': institute_id}, 'affiliation': {'@id': lab_id},
+        'worksFor': {'@id': institute_id}, 'affiliation': [{'@id': lab_id}, {'@id': hse_id}],
         'alumniOf': [
-            {'@type': 'CollegeOrUniversity', 'name': 'HSE University', 'url': 'https://www.hse.ru/'},
+            {'@id': hse_id},
             {'@type': 'CollegeOrUniversity', 'name': 'MIREA — Russian Technological University', 'url': 'https://www.mirea.ru/'}],
         'knowsAbout': ['Condensed matter physics', 'Epitaxial thin films',
                       'SrIrO3', 'Sr2IrO4', 'Electronic transport', 'Spintronics']
@@ -52,6 +53,9 @@ def graph(base, lang, page, route, title, description, text, profiles, papers, l
         '@type': 'ResearchOrganization', '@id': lab_id,
         'name': 'Лаборатория № 233 ИРЭ РАН' if lang == 'ru' else 'Laboratory No. 233, IRE RAS',
         'url': lab, 'parentOrganization': {'@id': institute_id}
+    }, {
+        '@type': 'CollegeOrUniversity', '@id': hse_id,
+        'name': 'НИУ ВШЭ' if lang == 'ru' else 'HSE University', 'url': 'https://www.hse.ru/'
     }, {
         '@type': 'ImageObject', '@id': portrait_id,
         'contentUrl': base + '/assets/nikita-dubitskiy.jpg',
