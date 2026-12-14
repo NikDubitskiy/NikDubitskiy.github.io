@@ -972,3 +972,13 @@ to {
 .bands img {display:block;width:100%;height:auto}
 .bands figcaption {margin-top:12px;font-size:16px;line-height:1.5;color:var(--ink)}
 .bands small {font-size:14px;color:var(--muted)}
+
+.cv-intro {display:grid;grid-template-columns:minmax(0,1fr) 32%;align-items:center;gap:5%;margin:36px 0}
+.cv-intro img {width:100%;height:auto;display:block}
+.cv-intro .page-heading {margin:0;padding:0;border:0}
+.cv-intro .page-heading h1 {font-size:clamp(42px,5.3vw,80px)}
+.cv-intro .cv-downloads {margin:24px 0 0;flex-wrap:wrap}
+@media(max-width:760px){
+  .cv-intro {grid-template-columns:1fr;gap:24px;margin:24px 0}
+  .cv-intro img {max-width:410px}
+}
