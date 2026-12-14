@@ -9,7 +9,7 @@ def materials(lang):
     <div class="crystal">
       <div class="stage" hidden>
         <canvas aria-label="{tr('Модель решётки с атомами Sr и октаэдрами IrO₆','Model of Sr atoms and IrO₆ octahedra')}"></canvas>
-        <div class="legend"><b>Ir</b> <b>O</b> <b>Sr</b></div>
+        <div class="legend"><b>Ir</b> <b>O</b> <span style="margin-left:10px"><span aria-hidden="true" style="color:#56dcb0;margin-right:6px">●</span><strong>Sr</strong></span></div>
         <button class="spin" type="button" data-stop="{tr('Пауза','Pause')}" data-start="{tr('Вращать','Rotate')}"></button>
       </div>
       <div class="compare">
