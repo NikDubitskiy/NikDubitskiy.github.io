@@ -13,7 +13,7 @@
     for (const z of [-2,0,2]) centres.push([x,y,z]);
 
   function draw() {
-    const w = canvas.width, h = canvas.height, scale = Math.min(w,h)/9;
+    const w = canvas.width, h = canvas.height, scale = Math.min(w,h)/10.2;
     ctx.clearRect(0,0,w,h);
     const objects = [], shared = new Set();
     function project([x,y,z]) {
@@ -22,21 +22,32 @@
               h/2+scale*(y*cos(pitch)-d*sin(pitch)),d*cos(pitch)+y*sin(pitch)];
     }
     function atom(p, ir) {
+      const sr = ir === "Sr";
       const key = p.join();
       if (shared.has(key)) return;
       shared.add(key);
       const [x,y,depth] = project(p);
       objects.push({depth, paint() {
-        const r = scale*(ir ? .19 : .105);
+        const r = scale*(sr ? .235 : ir ? .19 : .105);
         const g = ctx.createRadialGradient(x-r*.35,y-r*.45,0,x,y,r);
-        g.addColorStop(0, ir ? '#a8daff' : '#ffe1b3');
-        g.addColorStop(.55, ir ? '#3885fa' : '#fb764c');
-        g.addColorStop(1, ir ? '#173a88' : '#ac3018');
+        g.addColorStop(0, sr ? '#ebfff4' : ir ? '#a8daff' : '#ffe1b3');
+        g.addColorStop(.55, sr ? '#56dcb0' : ir ? '#3885fa' : '#fb764c');
+        g.addColorStop(1, sr ? '#107661' : ir ? '#173a88' : '#ac3018');
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(x,y,r,0,2*Math.PI); ctx.fill();
       }});
     }
-    for (const [x,row,z] of centres) {
+    // Adjacent Ruddlesden–Popper sheets shift by half an in-plane cell.
+    const positions = layered ? [-1.65,1.65] : [-1,1];
+    for (const row of positions) {
+      const offset = layered ? Math.sign(row)*.5 : 0;
+      for (const x of [-3,-1,1,3]) for (const z of [-3,-1,1,3]) {
+        for (const dy of [-1,1]) atom([x+offset,row+dy,z+offset],'Sr');
+      }
+    }
+    for (const [cx,row,cz] of centres) {
+      const offset = layered ? row*.5 : 0;
+      const x = cx+offset, z = cz+offset;
       const y = row*(layered ? 1.65 : 1);
       atom([x,y,z],true);
       const axes = [0,1,2].map(i => [-1,1].map(sign => {

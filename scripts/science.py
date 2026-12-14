@@ -8,17 +8,26 @@ def materials(lang):
     return f"""
     <div class="crystal">
       <div class="stage" hidden>
-        <canvas aria-label="{tr('Модель сети октаэдров IrO₆','Model of the IrO₆ network')}"></canvas>
-        <div class="legend"><b>Ir</b> <b>O</b></div>
+        <canvas aria-label="{tr('Модель решётки с атомами Sr и октаэдрами IrO₆','Model of Sr atoms and IrO₆ octahedra')}"></canvas>
+        <div class="legend"><b>Ir</b> <b>O</b> <b>Sr</b></div>
         <button class="spin" type="button" data-stop="{tr('Пауза','Pause')}" data-start="{tr('Вращать','Rotate')}"></button>
       </div>
       <div class="compare">
         <p>{tr('В центре каждого октаэдра находится атом иридия. Шесть атомов кислорода образуют его вершины. Какие из них общие у соседей?', 'Each octahedron has an iridium atom at its centre and six oxygen atoms at its corners. Which corners do neighbouring octahedra share?')}</p>
         <article><h3>SrIrO₃</h3><p>{tr('В перовскитной фазе все шесть вершин общие. Сеть продолжается в трёх направлениях. Этот материал — полуметалл.', 'In the perovskite phase all six corners are shared. The network extends in three dimensions. This material is a semimetal.')}</p></article>
         <article><h3>Sr₂IrO₄</h3><p>{tr('Общими остаются четыре вершины в плоскости слоя. Соседние слои разделены прослойками SrO. При низкой температуре это антиферромагнитный изолятор.', 'Only the four in-plane corners are shared. SrO separates the sheets. At low temperature this compound is an antiferromagnetic insulator.')}</p></article>
-        <small hidden>{tr('Выберите формулу и поверните модель мышью или пальцем. Показана только связность IrO₆, без стронция, наклонов и искажений.', 'Choose a formula and drag to rotate. Only IrO₆ connectivity is shown. Strontium, tilts and distortions are omitted.')}</small>
+        <small hidden>{tr('Выберите формулу и поверните модель мышью или пальцем. Зелёным показан стронций. Наклоны и искажения октаэдров опущены.', 'Choose a formula and drag to rotate. Strontium is shown in green. Octahedral tilts and distortions are omitted.')}</small>
       </div>
-    </div><script defer src="/assets/crystal.js"></script>"""
+    </div><script defer src="/assets/crystal.js?v=2"></script>
+    <div class="bands">
+      <h3>{tr('Зонная структура вблизи уровня Ферми','Band structure near the Fermi level')}</h3>
+      <p>{tr('По горизонтали отмечены точки зоны Бриллюэна, по вертикали — энергия в эВ. Оранжевый пунктир соответствует уровню Ферми.', 'The horizontal axis follows a path through the Brillouin zone. Energy is in eV relative to the Fermi level, marked by the orange dashed line.')}</p>
+      <div>
+        <figure><h4>SrIrO₃</h4><img width="504" height="322" src="/assets/sriro3.svg" alt="SrIrO₃ · Γ–X–S–Y–Γ–Z–U–R–T–Z"><figcaption>{tr('Зоны пересекают уровень Ферми. В полуметалле есть и электронные, и дырочные карманы.', 'Bands cross the Fermi level. The semimetal hosts both electron and hole pockets.')}</figcaption></figure>
+        <figure><h4>Sr₂IrO₄</h4><img width="504" height="322" src="/assets/sr2iro4.svg" alt="Sr₂IrO₄ · Γ–X–M–Γ"><figcaption>{tr('Между занятыми и свободными состояниями открывается энергетическая щель. В точке X вершина валентной зоны близка к нулю.', 'An energy gap separates occupied and unoccupied states. The valence band at X lies close to zero.')}</figcaption></figure>
+      </div>
+      <small>DFT + U<sub>eff</sub> + SOC · {tr('Графики восстановлены по координатам линий на','Plots digitised from')} <a href="https://arxiv.org/pdf/1806.07280#page=6">{tr('рис. 3','Fig. 3')} (c, a), P. Liu et al. ↗</a></small>
+    </div>"""
 
 
 def devices(lang, a):
